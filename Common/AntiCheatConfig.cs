@@ -23,7 +23,7 @@ public sealed class AntiCheatConfig : ModConfig
 	{
 		if (NetMessage.DoesPlayerSlotCountAsAHost(whoAmI))
 			return true;
-		message = NetworkText.FromLiteral("Solo el dueño del servidor puede cambiar la configuración del Anti Cheat.");
+		message = NetworkText.FromKey("Mods.EasyAntiCheatEngine.Messages.OwnerOnlyConfig");
 		return false;
 	}
 

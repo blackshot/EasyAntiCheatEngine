@@ -1,0 +1,186 @@
+# Anti Cheat Engine - English (also the fallback for every language without its own file)
+Mods: {
+	EasyAntiCheatEngine: {
+		Messages: {
+			InventoryReverted: "[Anti Cheat] Unjustified inventory change: {0}. It was reverted."
+			DetectionBroadcast: "[Anti Cheat] {0}: unjustified inventory change ({1})."
+			DepositRemoved: "[Anti Cheat] Unjustified chest deposit: {0}. It was removed from the chest."
+			CheatEngineDetected: "[Anti Cheat] Cheat Engine detected ({0}). The game will close."
+			OwnerOnlyConfig: Only the server owner can change the Anti Cheat configuration.
+		}
+
+		Kick: {
+			IgnoredCorrections: "Anti Cheat: ignored the anti-cheat corrections."
+			TooManyViolations: "Anti Cheat: {0} detections in {1} min."
+			CheatEngine: "Anti Cheat: Cheat Engine detected."
+			ScannerSilent: "Anti Cheat: the client scanner is not responding."
+		}
+
+		Commands.anticheat.Description: Turns the Anti Cheat scanners on or off and runs its admin tools
+
+		Configs: {
+			AntiCheatConfig: {
+				DisplayName: Anti Cheat Engine
+
+				Headers: {
+					Scanners: Scanners
+					General: General
+					Timing: Timing
+					Rules: Rules
+					Punishment: Punishment
+					ScannerHeartbeat: Cheat Engine scanner heartbeat
+					Exemptions: Exemptions
+				}
+
+				InventoryScannerEnabled: {
+					Label: Inventory scanner
+					Tooltip: Server ledger that detects, reverts and logs unjustified inventory changes.
+				}
+
+				CheatEngineScannerEnabled: {
+					Label: Cheat Engine scanner
+					Tooltip:
+						'''
+						Clients look for Cheat Engine while connected and close the game if it is found.
+						Turn it off to use Cheat Engine yourself (it is off for everyone while off).
+						'''
+				}
+
+				RevertIllegitimateItems: {
+					Label: Revert unjustified items
+					Tooltip: If off, detections are only logged and the item is kept.
+				}
+
+				NotifyOffender: {
+					Label: Notify the player
+					Tooltip: Tell the player in chat when one of their changes is reverted.
+				}
+
+				BroadcastDetections: {
+					Label: Announce detections
+					Tooltip: Announce every detection to all players.
+				}
+
+				VerboseLog: {
+					Label: Verbose log
+					Tooltip: Also log what justified every inventory increase. Noisy; use it to tune false positives.
+				}
+
+				GraceTicks: {
+					Label: Grace period (ticks)
+					Tooltip: How long an unexplained increase may wait for its justification (60 ticks = 1 second).
+				}
+
+				CreditLifetimeTicks: {
+					Label: Credit lifetime (ticks)
+					Tooltip: How long a pickup or chest withdrawal stays available to justify the matching inventory change.
+				}
+
+				ReturnWindowTicks: {
+					Label: Return window (ticks)
+					Tooltip: An item that just left the inventory may come back without justification within this window (slot moves, loadout swaps).
+				}
+
+				DebitLifetimeTicks: {
+					Label: Consumed items lifetime (ticks)
+					Tooltip: How long consumed items stay available as crafting ingredients or payment.
+				}
+
+				PickupRangeTiles: {
+					Label: Pickup range (tiles)
+					Tooltip: World items picked up from farther away than this are not credited.
+				}
+
+				ContainerRangeTiles: {
+					Label: Container range (tiles)
+					Tooltip: Maximum distance to a chest, mannequin or crafting access for its items to be credited.
+				}
+
+				CraftIngredientRatio: {
+					Label: Required ingredient ratio
+					Tooltip: Fraction of each ingredient that must have been consumed to accept a craft (except alchemy).
+				}
+
+				DepositGraceTicks: {
+					Label: Chest deposit grace (ticks)
+					Tooltip: How long a chest deposit may wait for the items to leave the player's inventory. Unbacked items go to quarantine.
+				}
+
+				RequireCraftingStation: {
+					Label: Require crafting station
+					Tooltip: A crafted item is only accepted if the player is (or just was) next to the recipe's crafting stations.
+				}
+
+				StationHistorySeconds: {
+					Label: Station position history (seconds)
+					Tooltip: Stations near any position the player had in this many seconds count.
+				}
+
+				CraftingStationExemptItems: {
+					Label: Portable crafting station items
+					Tooltip: Carrying any of these items skips the station check. Magic Storage's Portable Crafting Access is included automatically.
+				}
+
+				FishingMaxStack: {
+					Label: Max fishing catch
+					Tooltip: Largest stack accepted as a single fishing catch.
+				}
+
+				TaxCollectorMaxCopper: {
+					Label: Tax Collector max (copper)
+					Tooltip: Coins a player may receive while talking to the Tax Collector, per visit (1 platinum = 1000000).
+				}
+
+				LockdownSeconds: {
+					Label: Lockdown (seconds)
+					Tooltip: After a detection the player cannot deposit, drop or display items for this long.
+				}
+
+				CorrectionTimeoutTicks: {
+					Label: Correction timeout (ticks)
+					Tooltip: How long to wait for the client to apply a correction before resending it.
+				}
+
+				KickAfterIgnoredCorrections: {
+					Label: Kick after ignored corrections
+					Tooltip: Kick a player that ignores this many corrections in a row (0 = never).
+				}
+
+				KickAfterViolations: {
+					Label: Kick after detections
+					Tooltip: Kick a player after this many detections inside the window below (0 = never).
+				}
+
+				ViolationWindowMinutes: {
+					Label: Detection window (minutes)
+					Tooltip: Time window used by "Kick after detections".
+				}
+
+				RequireScannerHeartbeat: {
+					Label: Require scanner heartbeat
+					Tooltip: Kick clients whose Cheat Engine scanner stops responding (mod removed or client modified).
+				}
+
+				ScannerHeartbeatTimeoutSeconds: {
+					Label: Heartbeat timeout (seconds)
+					Tooltip: How long without a heartbeat before kicking.
+				}
+
+				ExemptJourneyMode: {
+					Label: Exempt Journey mode
+					Tooltip: Journey mode can duplicate items client-side, which cannot be validated.
+				}
+
+				ExemptPlayerNames: {
+					Label: Exempt players
+					Tooltip: Character names that are never checked (for example, administrators).
+				}
+
+				IgnoredItems: {
+					Label: Ignored items
+					Tooltip: Items that are never checked. Use it for mod items that are given straight into the inventory.
+				}
+			}
+		}
+	}
+}

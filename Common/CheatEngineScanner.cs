@@ -93,7 +93,7 @@ public sealed class CheatEngineScanner : ModSystem
 		packet.Write(what);
 		packet.Send();
 
-		Main.NewText($"[Anti Cheat] Cheat Engine detectado ({what}). El juego se cerrará.", Color.Red);
+		Main.NewText(Language.GetTextValue("Mods.EasyAntiCheatEngine.Messages.CheatEngineDetected", what), Color.Red);
 		ScheduleExit();
 	}
 
@@ -194,7 +194,7 @@ public sealed class CheatEngineScannerServer : ModSystem
 		if (whoAmI < 0 || whoAmI >= Main.maxPlayers || !Main.player[whoAmI].active)
 			return;
 		ViolationLog.Write("CHEAT ENGINE", $"{ViolationLog.DescribePlayer(whoAmI)}: {what}. Juego del cliente cerrado y jugador expulsado.");
-		NetMessage.BootPlayer(whoAmI, NetworkText.FromLiteral("Anti Cheat: Cheat Engine detectado."));
+		NetMessage.BootPlayer(whoAmI, NetworkText.FromKey("Mods.EasyAntiCheatEngine.Kick.CheatEngine"));
 	}
 
 	public override void PostUpdateEverything()
@@ -223,7 +223,7 @@ public sealed class CheatEngineScannerServer : ModSystem
 			}
 			if (now - lastHeartbeat[i] > cfg.ScannerHeartbeatTimeoutSeconds * 60L) {
 				ViolationLog.Write("EXPULSION", $"{ViolationLog.DescribePlayer(i)} expulsado: el escáner anti Cheat Engine no responde (cliente modificado o mod deshabilitado).");
-				NetMessage.BootPlayer(i, NetworkText.FromLiteral("Anti Cheat: el escáner del cliente no responde."));
+				NetMessage.BootPlayer(i, NetworkText.FromKey("Mods.EasyAntiCheatEngine.Kick.ScannerSilent"));
 				trackedName[i] = null;
 			}
 		}

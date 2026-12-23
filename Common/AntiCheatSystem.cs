@@ -516,9 +516,9 @@ public sealed partial class AntiCheatSystem : ModSystem
 				// self-test: no chat
 			}
 			else if (cfg.NotifyOffender)
-				ChatHelper.SendChatMessageToClient(NetworkText.FromLiteral($"[Anti Cheat] Cambio de inventario no justificado: {key.Describe(amount)}. Se revirtió."), Color.OrangeRed, whoAmI);
+				ChatHelper.SendChatMessageToClient(NetworkText.FromKey("Mods.EasyAntiCheatEngine.Messages.InventoryReverted", key.ChatTag(amount)), Color.OrangeRed, whoAmI);
 			if (cfg.BroadcastDetections && testRun == null)
-				ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral($"[Anti Cheat] {p.name}: cambio de inventario no justificado ({key.Describe(amount)})."), Color.OrangeRed);
+				ChatHelper.BroadcastChatMessage(NetworkText.FromKey("Mods.EasyAntiCheatEngine.Messages.DetectionBroadcast", p.name, key.ChatTag(amount)), Color.OrangeRed);
 		}
 		else {
 			ViolationLog.Write("REINTENTO", $"{who} no aplicó la corrección de {key.Describe(amount)} (intento {flag.Attempts + 1}).");
@@ -574,7 +574,7 @@ public sealed partial class AntiCheatSystem : ModSystem
 			$"({claim.Key.Describe(claim.Remaining)} sin respaldo). Retirado del cofre: {Format(claim.Key, removed)}" +
 			(entry != null ? $", en cuarentena #{entry.Id}." : "."));
 		if (testRun == null && Config.NotifyOffender)
-			ChatHelper.SendChatMessageToClient(NetworkText.FromLiteral($"[Anti Cheat] Depósito no justificado: {claim.Key.Describe(claim.Remaining)}. Se retiró del cofre."), Color.OrangeRed, whoAmI);
+			ChatHelper.SendChatMessageToClient(NetworkText.FromKey("Mods.EasyAntiCheatEngine.Messages.DepositRemoved", claim.Key.ChatTag(claim.Remaining)), Color.OrangeRed, whoAmI);
 		CheckKick(whoAmI, ledger, Config, null);
 	}
 
@@ -584,16 +584,21 @@ public sealed partial class AntiCheatSystem : ModSystem
 	{
 		if (testRun != null)
 			return; // never kick the self-test's simulated player
-		string reason = null;
-		if (cfg.KickAfterIgnoredCorrections > 0 && flag != null && flag.Attempts > cfg.KickAfterIgnoredCorrections)
+		string reason = null; // log text (server log stays in Spanish)
+		NetworkText kickText = null; // shown to the player, in their language
+		if (cfg.KickAfterIgnoredCorrections > 0 && flag != null && flag.Attempts > cfg.KickAfterIgnoredCorrections) {
 			reason = "ignoró las correcciones del anti-cheat";
-		else if (cfg.KickAfterViolations > 0 && ledger.ViolationsInWindow(Now, cfg.ViolationWindowMinutes * 3600L) >= cfg.KickAfterViolations)
+			kickText = NetworkText.FromKey("Mods.EasyAntiCheatEngine.Kick.IgnoredCorrections");
+		}
+		else if (cfg.KickAfterViolations > 0 && ledger.ViolationsInWindow(Now, cfg.ViolationWindowMinutes * 3600L) >= cfg.KickAfterViolations) {
 			reason = $"{cfg.KickAfterViolations} detecciones en {cfg.ViolationWindowMinutes} min";
+			kickText = NetworkText.FromKey("Mods.EasyAntiCheatEngine.Kick.TooManyViolations", cfg.KickAfterViolations, cfg.ViolationWindowMinutes);
+		}
 		if (reason == null)
 			return;
 
 		ViolationLog.Write("EXPULSION", $"{ViolationLog.DescribePlayer(whoAmI)} expulsado: {reason}");
-		NetMessage.BootPlayer(whoAmI, NetworkText.FromLiteral($"Anti Cheat: {reason}."));
+		NetMessage.BootPlayer(whoAmI, kickText);
 		ledgers[whoAmI] = null;
 	}
 

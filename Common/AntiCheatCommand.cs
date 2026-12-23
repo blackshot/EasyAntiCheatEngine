@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
@@ -23,7 +24,7 @@ public sealed class AntiCheatCommand : ModCommand
 	public override CommandType Type => CommandType.Console;
 	public override string Command => "anticheat";
 	public override string Usage => "anticheat [inventory|cheatengine] [on|off]  |  anticheat selftest  |  anticheat give <jugador> <item> [cantidad]  |  anticheat quarantine  |  anticheat restore <id> [jugador]";
-	public override string Description => "Activa o desactiva los escáneres del Anti Cheat";
+	public override string Description => Language.GetTextValue("Mods.EasyAntiCheatEngine.Commands.anticheat.Description");
 
 	public override void Action(CommandCaller caller, string input, string[] args)
 	{

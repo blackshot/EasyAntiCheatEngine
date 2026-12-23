@@ -56,6 +56,17 @@ public readonly record struct ItemKey(int Type, int Prefix)
 		return $"{amount}x {Lang.GetItemNameValue(Type)} ({internalName}, id {Type}{prefix})";
 	}
 
+	/// <summary>
+	/// Text for a chat message shown to players: Terraria item chat tags ([i/s25:3]) render the icon and the item name
+	/// in each player's own language. Coins are written as an amount.
+	/// </summary>
+	public string ChatTag(long amount)
+	{
+		if (IsCoins)
+			return FormatCoins(amount);
+		return Prefix > 0 ? $"{amount}x [i/p{Prefix}:{Type}]" : $"[i/s{amount}:{Type}]";
+	}
+
 	public static string FormatCoins(long copper)
 	{
 		long p = copper / 1_000_000, g = copper / 10_000 % 100, s = copper / 100 % 100, c = copper % 100;
