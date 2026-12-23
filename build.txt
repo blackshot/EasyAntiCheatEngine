@@ -1,5 +1,5 @@
 displayName = Anti Cheat Engine
-author = Hector Echiburu
+author = SirHectorin
 version = 0.1.0
 side = Both
 sortAfter = MagicStorage
