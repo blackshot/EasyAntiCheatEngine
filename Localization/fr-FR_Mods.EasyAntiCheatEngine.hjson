@@ -1,0 +1,182 @@
+# Anti Cheat Engine - Français
+Mods: {
+	EasyAntiCheatEngine: {
+		Messages: {
+			InventoryReverted: "[Anti Cheat] Modification d'inventaire injustifiée : {0}. Elle a été annulée."
+			DetectionBroadcast: "[Anti Cheat] {0} : modification d'inventaire injustifiée ({1})."
+			DepositRemoved: "[Anti Cheat] Dépôt injustifié dans un coffre : {0}. Il a été retiré du coffre."
+			CheatEngineDetected: "[Anti Cheat] Cheat Engine détecté ({0}). Le jeu va se fermer."
+			OwnerOnlyConfig: "Seul le propriétaire du serveur peut modifier la configuration de l'Anti Cheat."
+		}
+
+		Kick: {
+			IgnoredCorrections: "Anti Cheat : corrections de l'anti-triche ignorées."
+			TooManyViolations: "Anti Cheat : {0} détections en {1} min."
+			CheatEngine: "Anti Cheat : Cheat Engine détecté."
+			ScannerSilent: "Anti Cheat : le scanner du client ne répond pas."
+		}
+
+		Commands.anticheat.Description: "Active ou désactive les scanners de l'Anti Cheat et exécute ses outils d'administration"
+
+		Configs: {
+			AntiCheatConfig: {
+				DisplayName: Anti Cheat Engine
+
+				Headers: {
+					Scanners: "Scanners"
+					General: "Général"
+					Timing: "Délais"
+					Rules: "Règles"
+					Punishment: "Sanctions"
+					ScannerHeartbeat: "Signal de vie du scanner Cheat Engine"
+					Exemptions: "Exemptions"
+				}
+
+				InventoryScannerEnabled: {
+					Label: "Scanner d'inventaire"
+					Tooltip: "Registre du serveur qui détecte, annule et consigne les modifications d'inventaire injustifiées."
+				}
+
+				CheatEngineScannerEnabled: {
+					Label: "Scanner Cheat Engine"
+					Tooltip: "Les clients recherchent Cheat Engine pendant la connexion et ferment le jeu s'il est trouvé.\nDésactivez-le pour utiliser Cheat Engine vous-même (il reste désactivé pour tout le monde)."
+				}
+
+				RevertIllegitimateItems: {
+					Label: "Annuler les objets injustifiés"
+					Tooltip: "Si désactivé, les détections sont seulement consignées et l'objet est conservé."
+				}
+
+				NotifyOffender: {
+					Label: "Prévenir le joueur"
+					Tooltip: "Prévenir le joueur dans le chat lorsqu'une de ses modifications est annulée."
+				}
+
+				BroadcastDetections: {
+					Label: "Annoncer les détections"
+					Tooltip: "Annoncer chaque détection à tous les joueurs."
+				}
+
+				VerboseLog: {
+					Label: "Journal détaillé"
+					Tooltip: "Consigner aussi ce qui a justifié chaque augmentation d'inventaire. Très verbeux ; utile pour régler les faux positifs."
+				}
+
+				GraceTicks: {
+					Label: "Délai de grâce (ticks)"
+					Tooltip: "Combien de temps une augmentation inexpliquée peut attendre sa justification (60 ticks = 1 seconde)."
+				}
+
+				CreditLifetimeTicks: {
+					Label: "Durée des crédits (ticks)"
+					Tooltip: "Combien de temps un ramassage ou un retrait de coffre reste disponible pour justifier la modification d'inventaire correspondante."
+				}
+
+				ReturnWindowTicks: {
+					Label: "Fenêtre de retour (ticks)"
+					Tooltip: "Un objet qui vient de quitter l'inventaire peut revenir sans justification pendant cette fenêtre (déplacement d'emplacement, changement d'équipement)."
+				}
+
+				DebitLifetimeTicks: {
+					Label: "Durée des objets consommés (ticks)"
+					Tooltip: "Combien de temps les objets consommés restent disponibles comme ingrédients ou comme paiement."
+				}
+
+				PickupRangeTiles: {
+					Label: "Portée de ramassage (blocs)"
+					Tooltip: "Les objets du monde ramassés de plus loin ne sont pas crédités."
+				}
+
+				ContainerRangeTiles: {
+					Label: "Portée des conteneurs (blocs)"
+					Tooltip: "Distance maximale d'un coffre, d'un mannequin ou d'un accès de fabrication pour que ses objets soient crédités."
+				}
+
+				CraftIngredientRatio: {
+					Label: "Proportion d'ingrédients requise"
+					Tooltip: "Fraction de chaque ingrédient qui doit avoir été consommée pour accepter une fabrication (sauf l'alchimie)."
+				}
+
+				DepositGraceTicks: {
+					Label: "Délai des dépôts dans les coffres (ticks)"
+					Tooltip: "Combien de temps un dépôt peut attendre que les objets quittent l'inventaire du joueur. Les objets non couverts vont en quarantaine."
+				}
+
+				RequireCraftingStation: {
+					Label: "Exiger la station de fabrication"
+					Tooltip: "Un objet fabriqué n'est accepté que si le joueur est (ou vient d'être) près des stations de fabrication de la recette."
+				}
+
+				StationHistorySeconds: {
+					Label: "Historique des positions pour les stations (secondes)"
+					Tooltip: "Les stations proches de toute position occupée par le joueur pendant ces secondes comptent."
+				}
+
+				CraftingStationExemptItems: {
+					Label: "Objets servant de stations portables"
+					Tooltip: "Porter l'un de ces objets ignore la vérification de station. L'accès de fabrication portable de Magic Storage est inclus automatiquement."
+				}
+
+				FishingMaxStack: {
+					Label: "Prise de pêche maximale"
+					Tooltip: "Plus grande pile acceptée comme une seule prise de pêche."
+				}
+
+				TaxCollectorMaxCopper: {
+					Label: "Maximum du percepteur (cuivre)"
+					Tooltip: "Pièces qu'un joueur peut recevoir en parlant au percepteur, par visite (1 platine = 1000000)."
+				}
+
+				LockdownSeconds: {
+					Label: "Verrouillage (secondes)"
+					Tooltip: "Après une détection, le joueur ne peut pas déposer, lâcher ni exposer d'objets pendant ce temps."
+				}
+
+				CorrectionTimeoutTicks: {
+					Label: "Attente de la correction (ticks)"
+					Tooltip: "Combien de temps attendre que le client applique une correction avant de la renvoyer."
+				}
+
+				KickAfterIgnoredCorrections: {
+					Label: "Expulser après corrections ignorées"
+					Tooltip: "Expulser un joueur qui ignore ce nombre de corrections d'affilée (0 = jamais)."
+				}
+
+				KickAfterViolations: {
+					Label: "Expulser après détections"
+					Tooltip: "Expulser un joueur après ce nombre de détections dans la fenêtre ci-dessous (0 = jamais)."
+				}
+
+				ViolationWindowMinutes: {
+					Label: "Fenêtre des détections (minutes)"
+					Tooltip: "Fenêtre de temps utilisée par « Expulser après détections »."
+				}
+
+				RequireScannerHeartbeat: {
+					Label: "Exiger le signal de vie du scanner"
+					Tooltip: "Expulser les clients dont le scanner Cheat Engine ne répond plus (mod retiré ou client modifié)."
+				}
+
+				ScannerHeartbeatTimeoutSeconds: {
+					Label: "Délai du signal de vie (secondes)"
+					Tooltip: "Combien de temps sans signal de vie avant l'expulsion."
+				}
+
+				ExemptJourneyMode: {
+					Label: "Exempter le mode Voyage"
+					Tooltip: "Le mode Voyage peut dupliquer des objets côté client, ce qui ne peut pas être vérifié."
+				}
+
+				ExemptPlayerNames: {
+					Label: "Joueurs exemptés"
+					Tooltip: "Noms de personnages qui ne sont jamais vérifiés (par exemple, les administrateurs)."
+				}
+
+				IgnoredItems: {
+					Label: "Objets ignorés"
+					Tooltip: "Objets qui ne sont jamais vérifiés. À utiliser pour les objets de mods donnés directement dans l'inventaire."
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,182 @@
+# Anti Cheat Engine - 简体中文
+Mods: {
+	EasyAntiCheatEngine: {
+		Messages: {
+			InventoryReverted: "[Anti Cheat] 不合理的物品栏变化：{0}。已被撤销。"
+			DetectionBroadcast: "[Anti Cheat] {0}：不合理的物品栏变化（{1}）。"
+			DepositRemoved: "[Anti Cheat] 不合理的箱子存放：{0}。已从箱子中移除。"
+			CheatEngineDetected: "[Anti Cheat] 检测到 Cheat Engine（{0}）。游戏即将关闭。"
+			OwnerOnlyConfig: "只有服务器所有者可以更改 Anti Cheat 的配置。"
+		}
+
+		Kick: {
+			IgnoredCorrections: "Anti Cheat：忽略了反作弊的修正。"
+			TooManyViolations: "Anti Cheat：{1} 分钟内被检测到 {0} 次。"
+			CheatEngine: "Anti Cheat：检测到 Cheat Engine。"
+			ScannerSilent: "Anti Cheat：客户端扫描器无响应。"
+		}
+
+		Commands.anticheat.Description: "开启或关闭 Anti Cheat 扫描器，并运行其管理工具"
+
+		Configs: {
+			AntiCheatConfig: {
+				DisplayName: Anti Cheat Engine
+
+				Headers: {
+					Scanners: "扫描器"
+					General: "常规"
+					Timing: "时间"
+					Rules: "规则"
+					Punishment: "惩罚"
+					ScannerHeartbeat: "Cheat Engine 扫描器心跳"
+					Exemptions: "豁免"
+				}
+
+				InventoryScannerEnabled: {
+					Label: "物品栏扫描器"
+					Tooltip: "服务器账本，用于检测、撤销并记录不合理的物品栏变化。"
+				}
+
+				CheatEngineScannerEnabled: {
+					Label: "Cheat Engine 扫描器"
+					Tooltip: "客户端在连接期间检测 Cheat Engine，发现后会关闭游戏。\n关闭此项即可自己使用 Cheat Engine（关闭后对所有人都无效）。"
+				}
+
+				RevertIllegitimateItems: {
+					Label: "撤销不合理的物品"
+					Tooltip: "关闭后只记录检测结果，物品会被保留。"
+				}
+
+				NotifyOffender: {
+					Label: "通知玩家"
+					Tooltip: "当玩家的某项变化被撤销时，在聊天中通知该玩家。"
+				}
+
+				BroadcastDetections: {
+					Label: "公告检测结果"
+					Tooltip: "向所有玩家公告每一次检测。"
+				}
+
+				VerboseLog: {
+					Label: "详细日志"
+					Tooltip: "同时记录每次物品栏增加的依据。内容很多，可用于调整误报。"
+				}
+
+				GraceTicks: {
+					Label: "宽限期（刻）"
+					Tooltip: "无法解释的增加可以等待其依据的时间（60 刻 = 1 秒）。"
+				}
+
+				CreditLifetimeTicks: {
+					Label: "凭证有效期（刻）"
+					Tooltip: "拾取或从箱子取出物品后，其凭证可用于说明对应物品栏变化的时间。"
+				}
+
+				ReturnWindowTicks: {
+					Label: "退回时间窗口（刻）"
+					Tooltip: "刚离开物品栏的物品在此时间内回到物品栏无需依据（移动格子、切换装备栏）。"
+				}
+
+				DebitLifetimeTicks: {
+					Label: "已消耗物品有效期（刻）"
+					Tooltip: "已消耗的物品可作为合成材料或付款的有效时间。"
+				}
+
+				PickupRangeTiles: {
+					Label: "拾取范围（格）"
+					Tooltip: "从更远距离拾取的世界物品不会被记入。"
+				}
+
+				ContainerRangeTiles: {
+					Label: "容器范围（格）"
+					Tooltip: "距离箱子、人体模型或合成接口的最大距离，超出则其物品不会被记入。"
+				}
+
+				CraftIngredientRatio: {
+					Label: "所需材料比例"
+					Tooltip: "接受一次合成时，每种材料必须被消耗的比例（炼金除外）。"
+				}
+
+				DepositGraceTicks: {
+					Label: "箱子存放宽限期（刻）"
+					Tooltip: "存放物品后等待其离开玩家物品栏的时间。没有依据的物品会被放入隔离区。"
+				}
+
+				RequireCraftingStation: {
+					Label: "要求合成站"
+					Tooltip: "只有当玩家位于（或刚刚位于）配方所需的合成站附近时，合成的物品才会被接受。"
+				}
+
+				StationHistorySeconds: {
+					Label: "合成站位置历史（秒）"
+					Tooltip: "玩家在这段时间内到过的任何位置附近的合成站都算数。"
+				}
+
+				CraftingStationExemptItems: {
+					Label: "便携合成站物品"
+					Tooltip: "携带其中任一物品可跳过合成站检查。Magic Storage 的便携合成接口已自动包含在内。"
+				}
+
+				FishingMaxStack: {
+					Label: "最大钓获数量"
+					Tooltip: "作为单次钓鱼收获所接受的最大堆叠数量。"
+				}
+
+				TaxCollectorMaxCopper: {
+					Label: "税收官上限（铜币）"
+					Tooltip: "每次拜访税收官时，玩家可获得的钱币数量（1 铂金币 = 1000000）。"
+				}
+
+				LockdownSeconds: {
+					Label: "锁定（秒）"
+					Tooltip: "检测后，玩家在此期间无法存放、丢弃或展示物品。"
+				}
+
+				CorrectionTimeoutTicks: {
+					Label: "修正等待时间（刻）"
+					Tooltip: "在重新发送修正之前，等待客户端应用修正的时间。"
+				}
+
+				KickAfterIgnoredCorrections: {
+					Label: "忽略修正后踢出"
+					Tooltip: "连续忽略这么多次修正的玩家将被踢出（0 = 从不）。"
+				}
+
+				KickAfterViolations: {
+					Label: "多次检测后踢出"
+					Tooltip: "在下方时间窗口内被检测到这么多次的玩家将被踢出（0 = 从不）。"
+				}
+
+				ViolationWindowMinutes: {
+					Label: "检测时间窗口（分钟）"
+					Tooltip: "“多次检测后踢出”所使用的时间窗口。"
+				}
+
+				RequireScannerHeartbeat: {
+					Label: "要求扫描器心跳"
+					Tooltip: "踢出 Cheat Engine 扫描器停止响应的客户端（模组被移除或客户端被修改）。"
+				}
+
+				ScannerHeartbeatTimeoutSeconds: {
+					Label: "心跳超时（秒）"
+					Tooltip: "多长时间没有心跳后踢出。"
+				}
+
+				ExemptJourneyMode: {
+					Label: "豁免旅途模式"
+					Tooltip: "旅途模式可以在客户端复制物品，这无法验证。"
+				}
+
+				ExemptPlayerNames: {
+					Label: "豁免的玩家"
+					Tooltip: "永远不检查的角色名称（例如管理员）。"
+				}
+
+				IgnoredItems: {
+					Label: "忽略的物品"
+					Tooltip: "永远不检查的物品。用于直接放入物品栏的模组物品。"
+				}
+			}
+		}
+	}
+}

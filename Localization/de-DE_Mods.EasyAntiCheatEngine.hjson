@@ -1,0 +1,182 @@
+# Anti Cheat Engine - Deutsch
+Mods: {
+	EasyAntiCheatEngine: {
+		Messages: {
+			InventoryReverted: "[Anti Cheat] Ungerechtfertigte Inventaränderung: {0}. Sie wurde rückgängig gemacht."
+			DetectionBroadcast: "[Anti Cheat] {0}: ungerechtfertigte Inventaränderung ({1})."
+			DepositRemoved: "[Anti Cheat] Ungerechtfertigte Einlagerung in eine Truhe: {0}. Sie wurde aus der Truhe entfernt."
+			CheatEngineDetected: "[Anti Cheat] Cheat Engine erkannt ({0}). Das Spiel wird geschlossen."
+			OwnerOnlyConfig: "Nur der Serverbesitzer kann die Anti-Cheat-Konfiguration ändern."
+		}
+
+		Kick: {
+			IgnoredCorrections: "Anti Cheat: Korrekturen des Anti-Cheats ignoriert."
+			TooManyViolations: "Anti Cheat: {0} Erkennungen in {1} Min."
+			CheatEngine: "Anti Cheat: Cheat Engine erkannt."
+			ScannerSilent: "Anti Cheat: Der Scanner des Clients antwortet nicht."
+		}
+
+		Commands.anticheat.Description: "Schaltet die Anti-Cheat-Scanner ein oder aus und führt die Verwaltungswerkzeuge aus"
+
+		Configs: {
+			AntiCheatConfig: {
+				DisplayName: Anti Cheat Engine
+
+				Headers: {
+					Scanners: "Scanner"
+					General: "Allgemein"
+					Timing: "Zeitsteuerung"
+					Rules: "Regeln"
+					Punishment: "Strafen"
+					ScannerHeartbeat: "Heartbeat des Cheat-Engine-Scanners"
+					Exemptions: "Ausnahmen"
+				}
+
+				InventoryScannerEnabled: {
+					Label: "Inventar-Scanner"
+					Tooltip: "Server-Buchführung, die ungerechtfertigte Inventaränderungen erkennt, rückgängig macht und protokolliert."
+				}
+
+				CheatEngineScannerEnabled: {
+					Label: "Cheat-Engine-Scanner"
+					Tooltip: "Clients suchen während der Verbindung nach Cheat Engine und schließen das Spiel, wenn es gefunden wird.\nDeaktiviere ihn, um Cheat Engine selbst zu benutzen (er ist dann für alle deaktiviert)."
+				}
+
+				RevertIllegitimateItems: {
+					Label: "Ungerechtfertigte Items rückgängig machen"
+					Tooltip: "Wenn deaktiviert, werden Erkennungen nur protokolliert und das Item bleibt erhalten."
+				}
+
+				NotifyOffender: {
+					Label: "Spieler benachrichtigen"
+					Tooltip: "Den Spieler im Chat informieren, wenn eine seiner Änderungen rückgängig gemacht wird."
+				}
+
+				BroadcastDetections: {
+					Label: "Erkennungen ankündigen"
+					Tooltip: "Jede Erkennung allen Spielern ankündigen."
+				}
+
+				VerboseLog: {
+					Label: "Ausführliches Protokoll"
+					Tooltip: "Auch protokollieren, was jede Inventarzunahme gerechtfertigt hat. Erzeugt viel Text; nützlich, um Fehlalarme einzustellen."
+				}
+
+				GraceTicks: {
+					Label: "Karenzzeit (Ticks)"
+					Tooltip: "Wie lange eine unerklärte Zunahme auf ihre Rechtfertigung warten darf (60 Ticks = 1 Sekunde)."
+				}
+
+				CreditLifetimeTicks: {
+					Label: "Gültigkeit von Gutschriften (Ticks)"
+					Tooltip: "Wie lange ein Aufheben oder eine Truhenentnahme verfügbar bleibt, um die passende Inventaränderung zu rechtfertigen."
+				}
+
+				ReturnWindowTicks: {
+					Label: "Rückgabefenster (Ticks)"
+					Tooltip: "Ein Item, das gerade das Inventar verlassen hat, darf innerhalb dieses Fensters ohne Rechtfertigung zurückkehren (Slots verschieben, Loadout wechseln)."
+				}
+
+				DebitLifetimeTicks: {
+					Label: "Gültigkeit verbrauchter Items (Ticks)"
+					Tooltip: "Wie lange verbrauchte Items als Zutaten oder Bezahlung verfügbar bleiben."
+				}
+
+				PickupRangeTiles: {
+					Label: "Aufhebereichweite (Blöcke)"
+					Tooltip: "Aus größerer Entfernung aufgehobene Welt-Items werden nicht gutgeschrieben."
+				}
+
+				ContainerRangeTiles: {
+					Label: "Behälterreichweite (Blöcke)"
+					Tooltip: "Maximale Entfernung zu einer Truhe, Schaufensterpuppe oder einem Herstellungszugang, damit ihre Items gutgeschrieben werden."
+				}
+
+				CraftIngredientRatio: {
+					Label: "Erforderlicher Zutatenanteil"
+					Tooltip: "Anteil jeder Zutat, der verbraucht sein muss, damit eine Herstellung akzeptiert wird (außer Alchemie)."
+				}
+
+				DepositGraceTicks: {
+					Label: "Karenzzeit für Truheneinlagerungen (Ticks)"
+					Tooltip: "Wie lange eine Einlagerung warten darf, bis die Items das Inventar des Spielers verlassen. Ungedeckte Items kommen in Quarantäne."
+				}
+
+				RequireCraftingStation: {
+					Label: "Handwerksstation verlangen"
+					Tooltip: "Ein hergestelltes Item wird nur akzeptiert, wenn der Spieler an den Handwerksstationen des Rezepts ist (oder gerade war)."
+				}
+
+				StationHistorySeconds: {
+					Label: "Positionsverlauf für Stationen (Sekunden)"
+					Tooltip: "Stationen in der Nähe jeder Position, die der Spieler in diesen Sekunden hatte, zählen."
+				}
+
+				CraftingStationExemptItems: {
+					Label: "Items als tragbare Stationen"
+					Tooltip: "Wer eines dieser Items trägt, überspringt die Stationsprüfung. Der tragbare Herstellungszugang von Magic Storage ist automatisch enthalten."
+				}
+
+				FishingMaxStack: {
+					Label: "Maximaler Angelfang"
+					Tooltip: "Größter Stapel, der als ein einzelner Angelfang akzeptiert wird."
+				}
+
+				TaxCollectorMaxCopper: {
+					Label: "Maximum Steuereintreiber (Kupfer)"
+					Tooltip: "Münzen, die ein Spieler pro Besuch beim Steuereintreiber erhalten darf (1 Platin = 1000000)."
+				}
+
+				LockdownSeconds: {
+					Label: "Sperre (Sekunden)"
+					Tooltip: "Nach einer Erkennung kann der Spieler so lange keine Items einlagern, fallen lassen oder ausstellen."
+				}
+
+				CorrectionTimeoutTicks: {
+					Label: "Wartezeit für Korrekturen (Ticks)"
+					Tooltip: "Wie lange gewartet wird, bis der Client eine Korrektur anwendet, bevor sie erneut gesendet wird."
+				}
+
+				KickAfterIgnoredCorrections: {
+					Label: "Kick nach ignorierten Korrekturen"
+					Tooltip: "Einen Spieler kicken, der so viele Korrekturen hintereinander ignoriert (0 = nie)."
+				}
+
+				KickAfterViolations: {
+					Label: "Kick nach Erkennungen"
+					Tooltip: "Einen Spieler nach so vielen Erkennungen im Zeitfenster unten kicken (0 = nie)."
+				}
+
+				ViolationWindowMinutes: {
+					Label: "Erkennungsfenster (Minuten)"
+					Tooltip: "Zeitfenster für „Kick nach Erkennungen“."
+				}
+
+				RequireScannerHeartbeat: {
+					Label: "Scanner-Heartbeat verlangen"
+					Tooltip: "Clients kicken, deren Cheat-Engine-Scanner nicht mehr antwortet (Mod entfernt oder Client verändert)."
+				}
+
+				ScannerHeartbeatTimeoutSeconds: {
+					Label: "Heartbeat-Zeitlimit (Sekunden)"
+					Tooltip: "Wie lange ohne Heartbeat, bevor gekickt wird."
+				}
+
+				ExemptJourneyMode: {
+					Label: "Reisemodus ausnehmen"
+					Tooltip: "Der Reisemodus kann Items auf dem Client duplizieren, was nicht überprüft werden kann."
+				}
+
+				ExemptPlayerNames: {
+					Label: "Ausgenommene Spieler"
+					Tooltip: "Charakternamen, die nie überprüft werden (zum Beispiel Administratoren)."
+				}
+
+				IgnoredItems: {
+					Label: "Ignorierte Items"
+					Tooltip: "Items, die nie überprüft werden. Nutze es für Mod-Items, die direkt ins Inventar gegeben werden."
+				}
+			}
+		}
+	}
+}
