@@ -1,0 +1,9 @@
+displayName = Anti Cheat Engine
+author = Hector Echiburu
+version = 0.1.0
+side = Both
+sortAfter = MagicStorage
+homepage = https://github.com/blackshot/EasyAntiCheatEngine
+hideCode = false
+hideResources = false
+includeSource = true

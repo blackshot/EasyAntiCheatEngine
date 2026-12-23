@@ -1,0 +1,73 @@
+[h1]Anti Cheat Engine[/h1]
+[b]Server-side protection against inventory memory editing (Cheat Engine & co.) for multiplayer servers.[/b]
+
+Every item that appears in a player's inventory must be explained by something that really happened in the world: picking it up, taking it from a chest, crafting it, buying it, fishing it... If an increase cannot be explained, it is [b]reverted[/b] to the previous amount and [b]logged[/b] on the server.
+
+[h2]How it works[/h2]
+[list]
+[*][b]Server ledger[/b]: the server keeps a ledger of every player's inventory. Decreases are always fine; increases must be paid by an observed event.
+[*][b]Justified sources[/b]: world pickups (with range check), chests, mannequins & hat racks, crafting (ingredients consumed [i]and[/i] the right crafting station nearby), NPC shops (buy / sell / reforge), fishing, Angler & Dye Trader rewards, buckets, Shellphone modes.
+[*][b]Real inventory mirror[/b]: the client half reads the real inventory and sends the server only what changed (delta sync, sequence numbers, 1 s integrity hash). This defeats the "double edit" trick, where Cheat Engine changes both the item and the game's comparison copy so the server never hears about it.
+[*][b]Revert, don't just ban[/b]: the edited slot goes back to exactly what it held before (type, prefix and amount).
+[*][b]Chest deposit validation[/b]: items put in a chest must have actually left the player's inventory. Unbacked items are taken out of the chest and kept in a [b]quarantine[/b] (nothing is destroyed; the owner can restore them).
+[*][b]Lockdown[/b]: right after a detection the player cannot deposit, drop or display items for a few seconds, so nothing can be laundered.
+[*][b]Escalation[/b]: kick after ignored corrections or repeated detections (configurable).
+[*][b]Cheat Engine scanner[/b] (client): detects Cheat Engine running (process, window title, injected DLLs) while connected to a server, reports it and closes the game. A heartbeat kicks clients whose scanner stops responding.
+[/list]
+
+[h2]Owner controls[/h2]
+Both scanners can be turned on/off [b]only by the server owner[/b] (e.g. to use Cheat Engine yourself while testing):
+[list]
+[*][b]Host & Play[/b]: Mod Configuration menu (other players' changes are rejected).
+[*][b]Dedicated server[/b]: console commands, or a [b]file console[/b] for hosts without console access ([i]AntiCheatEngine/command.txt[/i]).
+[/list]
+[code]
+anticheat                         status
+anticheat inventory on|off        inventory scanner
+anticheat cheatengine on|off      Cheat Engine scanner
+anticheat selftest                run the built-in test scenarios
+anticheat quarantine              list quarantined deposits
+anticheat restore <id> [player]   give a quarantined entry back
+anticheat give <player> <item> [amount]
+[/code]
+
+[h2]Mod compatibility[/h2]
+[list]
+[*][b]Magic Storage[/b]: built-in integration (withdrawals and crafting-station slots are credited server-side, from Magic Storage's own audit).
+[*][b]Modded accessory slots[/b] (WingSlotExtra, ShoeSlot, MoreAccessories, ...) are tracked.
+[*]Modded recipes, stations and shops work out of the box.
+[*]Mods that put items straight into the inventory can declare them: [i]Mod.Call("GrantCredit", player, itemType, stack, prefix, reason)[/i]. Otherwise add those items to [i]IgnoredItems[/i].
+[*]Journey mode is exempt by default.
+[/list]
+
+[h2]Logs[/h2]
+[i]<tModLoader folder>/AntiCheatEngine/Logs/YYYY-MM-DD.log[/i] on the server: player, IP, item, legitimate vs. current amount, slots, recent activity and the action taken. [i]VerboseLog[/i] also records what justified every increase (useful to tune false positives).
+
+[h2]Honest limitations[/h2]
+[list]
+[*]The inventory a player brings when joining is taken as the starting point (use a server-side character mod such as SSC to protect it).
+[*]Special recipe conditions (near water, graveyard...) are not checked; ingredients and stations are.
+[*]The Cheat Engine scanner is a barrier against casual cheaters; a renamed/recompiled Cheat Engine or a modified client can evade it. The real protection is the server ledger, which does not trust the client.
+[*]Items dropped into the world by a client are not validated yet.
+[*]With server-side character mods (SSC), always restart the server with [i]exit[/i], never by killing the process.
+[/list]
+
+[h2]Source code[/h2]
+https://github.com/blackshot/EasyAntiCheatEngine
+
+---
+
+[h1]Español[/h1]
+[b]Protección del lado del servidor contra la edición de memoria del inventario (Cheat Engine y similares) para servidores multijugador.[/b]
+
+Todo item que aparece en el inventario de un jugador tiene que estar justificado por algo que realmente ocurrió en el mundo: recogerlo, sacarlo de un cofre, fabricarlo, comprarlo, pescarlo... Si un aumento no tiene explicación, se [b]revierte[/b] a la cantidad anterior y queda [b]registrado[/b] en el servidor.
+
+[list]
+[*]Libro contable por jugador en el servidor, con verificación de estaciones de crafteo, tiendas, pesca, cofres y recogidas.
+[*]Espejo del inventario real por diffs (con secuencia y hash de integridad): cubre la "doble edición" de Cheat Engine.
+[*]Validación de depósitos en cofres, con cuarentena recuperable.
+[*]Escáner de Cheat Engine en el cliente que cierra el juego, con latido de control.
+[*]Solo el dueño del servidor puede activar o desactivar los escáneres.
+[*]Integración con Magic Storage y soporte de slots de accesorios de mods.
+[*]Comando [i]anticheat selftest[/i] para comprobar el funcionamiento en tu propio servidor, con tus mods.
+[/list]

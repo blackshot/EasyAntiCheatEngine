@@ -1,0 +1,13 @@
+Anti Cheat Engine: server-side protection against inventory memory editing (Cheat Engine & co.).
+
+Every inventory increase must be explained by a real in-world event: picking up an item, taking it from a chest, crafting it (ingredients consumed and station nearby), buying it, fishing it... Unexplained increases are reverted to the previous amount and logged on the server (AntiCheatEngine/Logs).
+
+- Real inventory mirror by delta sync
+- Chest deposits must be backed by the player's inventory (unbacked items go to a recoverable quarantine)
+- Client Cheat Engine scanner that closes the game
+- Scanners can be toggled only by the server owner
+- Magic Storage integration
+- modded accessory slots supported
+- "anticheat selftest" console command to verify it on your own server
+
+Source: https://github.com/blackshot/EasyAntiCheatEngine
